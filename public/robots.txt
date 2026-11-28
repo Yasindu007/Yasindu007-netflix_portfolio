@@ -3,4 +3,4 @@ User-agent: *
 Disallow:
 
 # Sitemap location
-Sitemap: https://malith.is-a.dev/sitemap.xml
+Sitemap: https://yasindu.dev/sitemap.xml

@@ -5,6 +5,6 @@
   package = "/netlify/plugins/indexnow"
 
   [plugins.inputs]
-    host = "malith.is-a.dev"
+    host = "yasindu.dev"
     # Public by design: IndexNow verifies it via /<key>.txt on the site.
     key = "28f07abe3d353d85c950b3c937d621e4"

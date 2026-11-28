@@ -20,16 +20,17 @@ import { loadEnv } from 'vite';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'build');
-const SITE = 'https://malith.is-a.dev';
+const SITE = 'https://yasindu.dev';
 
 const PERSON = {
-  name: 'Malith De Silva',
-  altName: 'Yasindu De Silva',
+  name: 'Yasindu Malith De Silva',
+  // Shorter names people search for; the full name contains both.
+  altName: 'Malith De Silva / Yasindu De Silva',
   role: 'Site Reliability Engineer Intern at WSO2',
   tagline: 'Cloud, DevOps & Full-Stack Development',
   bio:
-    'Malith De Silva (full name Yasindu Malith De Silva, also known as ' +
-    'Yasindu De Silva) is a Site Reliability ' +
+    'Yasindu Malith De Silva (also known as Malith De Silva and Yasindu ' +
+    'De Silva) is a Site Reliability ' +
     'Engineer Intern at WSO2 and a Computer Science student at the University ' +
     'of Westminster, from Sri Lanka, working across cloud infrastructure ' +
     '(Azure, AWS, Kubernetes, Terraform), observability, CI/CD and full-stack ' +
@@ -130,7 +131,8 @@ function sections(cms) {
   const summary = stText(cms?.profilebanner?.profileSummary);
 
   const about = `
-    <h1>${esc(PERSON.name)} <small>(${esc(PERSON.altName)})</small></h1>
+    <h1>${esc(PERSON.name)}</h1>
+    <p>Also known as ${esc(PERSON.altName)}</p>
     <p><strong>${esc(PERSON.role)}</strong> · ${esc(PERSON.tagline)}</p>
     <p>${esc(PERSON.bio)}</p>
     ${summary.map((p) => `<p>${esc(p)}</p>`).join('')}`;
@@ -249,7 +251,7 @@ const NAV = [
 ];
 
 function pages(s) {
-  const who = `${PERSON.name} (${PERSON.altName})`;
+  const who = PERSON.name;
   const intro = (what) =>
     `<p>${esc(what)} of ${esc(who)}, ${esc(PERSON.role)}.</p>`;
   const page = (path, title, description, body, opts = {}) => ({
@@ -389,7 +391,7 @@ function render(template, p) {
 
 function llmsTxt(s) {
   const out = [
-    `# ${PERSON.name} (${PERSON.altName})`,
+    `# ${PERSON.name}`,
     '',
     `> ${PERSON.role}. ${PERSON.tagline}.`,
     '',

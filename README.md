@@ -15,7 +15,7 @@ A dynamic, fully responsive portfolio designed to mimic the Netflix UI. It's bui
 
 ## 🌐 Live Site
 
-**[malith.is-a.dev](https://malith.is-a.dev)**
+**[yasindu.dev](https://yasindu.dev)**
 
 ## ✨ Features
 
@@ -161,7 +161,7 @@ The original Netflix-inspired design and codebase this portfolio is built on wer
 
 **Yasindu Malith De Silva** (Malith De Silva)
 
-- 🌐 Portfolio: [malith.is-a.dev](https://malith.is-a.dev)
+- 🌐 Portfolio: [yasindu.dev](https://yasindu.dev)
 - 💼 LinkedIn: [linkedin.com/in/yasindu-desilva](https://www.linkedin.com/in/yasindu-desilva/)
 - 🐙 GitHub: [@Yasindu007](https://github.com/Yasindu007)
 - ✍️ Medium: [@yasindudesilva](https://medium.com/@yasindudesilva)
