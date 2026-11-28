@@ -1,17 +1,14 @@
 import React from 'react';
 import './Recommendations.css';
-import chrisProfilePic from '../images/chris.jpg';
 
 const Recommendations: React.FC = () => {
   return (
     <div className="timeline-container">
       <div className="recommendation-card">
         <div className="recommendation-header">
-          <img
-            src={chrisProfilePic}
-            alt="Ms. Tharushi Perera"
-            className="profile-pic"
-          />
+          <div className="profile-pic profile-initials" aria-hidden="true">
+            TP
+          </div>
           <div>
             <h3>Tharushi Perera</h3>
             <p>Lecturer – Machine Learning & Data Mining</p>

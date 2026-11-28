@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './ContinueWatching.css';
+import CardArt from './CardArt';
 
 type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventure';
 
@@ -12,68 +13,56 @@ const continueWatchingConfig = {
   recruiter: [
     {
       title: 'Music',
-      imgSrc: 'https://picsum.photos/id/1025/300/200',
       link: '/music',
     },
     {
       title: 'Blogs',
-      imgSrc: 'https://picsum.photos/id/1027/300/200',
       link: '/blogs',
     },
     {
       title: 'Contact Me',
-      imgSrc: 'https://picsum.photos/id/1029/300/200',
       link: '/contact-me',
     },
   ],
   developer: [
     {
       title: 'Music',
-      imgSrc: 'https://picsum.photos/id/1025/300/200',
       link: '/music',
     },
     {
       title: 'Blogs',
-      imgSrc: 'https://picsum.photos/id/1027/300/200',
       link: '/blogs',
     },
     {
       title: 'Certifications',
-      imgSrc: 'https://picsum.photos/id/1028/300/200',
       link: '/certifications',
     },
     {
       title: 'Contact Me',
-      imgSrc: 'https://picsum.photos/id/1029/300/200',
       link: '/contact-me',
     },
   ],
   stalker: [
     {
       title: 'Blogs',
-      imgSrc: 'https://picsum.photos/id/1027/300/200',
       link: '/blogs',
     },
     {
       title: 'Contact Me',
-      imgSrc: 'https://picsum.photos/id/1029/300/200',
       link: '/contact-me',
     },
   ],
   adventure: [
     {
       title: 'Music',
-      imgSrc: 'https://picsum.photos/id/1025/300/200',
       link: '/music',
     },
     {
       title: 'Certifications',
-      imgSrc: 'https://picsum.photos/id/1028/300/200',
       link: '/certifications',
     },
     {
       title: 'Contact Me',
-      imgSrc: 'https://picsum.photos/id/1029/300/200',
       link: '/contact-me',
     },
   ],
@@ -88,10 +77,7 @@ const ContinueWatching: React.FC<ContinueWatchingProps> = ({ profile }) => {
       <div className="card-row">
         {continueWatching.map((pick) => (
           <Link to={pick.link} key={pick.title} className="pick-card">
-            <img src={pick.imgSrc} alt={pick.title} className="pick-image" />
-            <div className="overlay">
-              <div className="pick-label">{pick.title}</div>
-            </div>
+            <CardArt title={pick.title} />
           </Link>
         ))}
       </div>

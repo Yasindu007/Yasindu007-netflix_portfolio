@@ -14,10 +14,12 @@ const ProfilePage: React.FC = () => {
     'https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif';
   const { profileName } = useParams<{ profileName: string }>();
 
+  // The profile picker links to /profile/adventurer; the configs use 'adventure'.
+  const requested = profileName === 'adventurer' ? 'adventure' : profileName;
   const profile = ['recruiter', 'developer', 'stalker', 'adventure'].includes(
-    profileName!,
+    requested!,
   )
-    ? (profileName as ProfileType)
+    ? (requested as ProfileType)
     : 'recruiter';
   return (
     <>
