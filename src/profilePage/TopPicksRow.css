@@ -96,3 +96,62 @@
     transform: translateX(0);
   }
 }
+
+/* ---- Netflix "Top 10" row: big outlined rank numbers + tall posters ---- */
+.top10-row {
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 6px 0 14px;
+}
+
+.top10-item {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  height: 210px;
+  animation: slideIn 0.5s ease forwards;
+}
+
+.top10-rank {
+  font-family: 'Anton', 'Bebas Neue', Impact, sans-serif;
+  font-size: 15rem;
+  line-height: 0.8;
+  color: #141414;
+  -webkit-text-stroke: 4px #7a7a7a;
+  paint-order: stroke fill;
+  letter-spacing: -0.04em;
+  margin-right: -18px;
+  user-select: none;
+}
+
+.top10-item .top10-poster {
+  position: relative;
+  z-index: 1;
+  width: 140px;
+  min-width: 0; /* ContinueWatching.css sets a global .pick-card min-width */
+  height: 200px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.top10-item .top10-poster:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .top10-item {
+    height: 170px;
+  }
+  .top10-rank {
+    font-size: 11rem;
+    margin-right: -14px;
+  }
+  .top10-item .top10-poster {
+    width: 112px;
+    height: 160px;
+  }
+}

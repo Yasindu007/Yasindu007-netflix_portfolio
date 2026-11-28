@@ -11,6 +11,8 @@
   height: 100%;
   overflow: hidden;
   padding: 40px 20px 20px 20px;
+  /* include the side padding in the 100% width (it overflowed by 40px on phones) */
+  box-sizing: border-box;
 }
 
 .profile-banner::before {

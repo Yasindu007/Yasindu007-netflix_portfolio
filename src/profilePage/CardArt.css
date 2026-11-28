@@ -1,87 +1,222 @@
-/* Selectors are scoped under .pick-card so the generic .pick-image rules in
-   ContinueWatching.css / TopPicksRow.css (display: block, etc.) can't override them. */
+/* Netflix-style key art for profile-page cards.
+   Everything is scoped under .pick-card so the generic .pick-image rules in
+   ContinueWatching.css / TopPicksRow.css can't override it. */
+
 .pick-card .card-art {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: 100%;
-  min-height: 150px;
   overflow: hidden;
-  background-color: #181818;
-  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: inherit;
-  box-sizing: border-box;
+  background:
+    radial-gradient(
+      circle at 78% 28%,
+      var(--card-accent-glow) 0%,
+      transparent 58%
+    ),
+    linear-gradient(160deg, #222 0%, #0d0d0d 70%);
+  isolation: isolate;
 }
 
-/* Soft coloured glow behind the icon (colour set per section in CardArt.tsx) */
-.pick-card .card-art::before {
-  content: '';
+/* Key art: a huge, tilted, cropped icon in the section colour */
+.pick-card .card-art-key {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at 50% 42%,
-    var(--card-accent-glow) 0%,
-    transparent 62%
-  );
-  transition: opacity 0.3s ease;
-  opacity: 0.85;
-}
-
-/* Darken towards the bottom so the title reads cleanly */
-.pick-card .card-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.75) 0%,
-    rgba(0, 0, 0, 0) 45%
-  );
-}
-
-.pick-card:hover .card-art::before {
-  opacity: 1;
-}
-
-.pick-card .card-art-icon {
-  position: relative;
-  z-index: 1;
+  right: -22%;
+  top: -4%;
   display: flex;
-  font-size: 3rem;
-  margin-bottom: 18px;
+  font-size: 9rem;
   color: var(--card-accent);
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
-  transition: transform 0.3s ease;
+  opacity: 0.95;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65));
+  transition: transform 0.5s ease;
+  z-index: 0;
 }
 
-.pick-card:hover .card-art-icon {
-  transform: scale(1.1);
+.pick-card:hover .card-art-key {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.pick-card .card-art--thumb .card-art-key {
+  font-size: 7rem;
+  right: -6%;
+  top: -18%;
+}
+
+/* Film grain + bottom shade so the title always reads */
+.pick-card .card-art-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.35) 45%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+/* The red Y badge, like Netflix's N on its originals */
+.pick-card .card-art-y {
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  z-index: 2;
+  font-family: 'Anton', 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #e50914;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Netflix TOP 10 badge */
+.pick-card .card-art-top10 {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 26px;
+  padding: 3px 0 4px;
+  background: #e50914;
+  border-radius: 0 0 2px 2px;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.pick-card .card-art-top10 small {
+  font-size: 0.45rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1px;
+}
+
+/* Title block */
+.pick-card .card-art-info {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pick-card .card-art--labelled .card-art-info {
+  bottom: 30px;
 }
 
 .pick-card .card-art-title {
-  position: absolute;
-  z-index: 1;
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
+  font-family: 'Anton', 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.75rem;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: #fff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
 }
 
-/* Thin accent line above the title, Netflix-style */
-.pick-card .card-art-title::before {
-  content: '';
+/* Long single words (CERTIFICATIONS, RECOMMENDATIONS) must fit on one line */
+.pick-card .card-art-title--long {
+  font-size: 1.2rem;
+}
+
+.pick-card .card-art-title--xlong {
+  font-size: 1.05rem;
+}
+
+.pick-card .card-art--thumb .card-art-title {
+  font-size: 1.45rem;
+}
+
+.pick-card .card-art--thumb .card-art-title--long {
+  font-size: 1.2rem;
+}
+
+.pick-card .card-art-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: #d2d2d2;
+}
+
+.pick-card .card-art-match {
+  color: #46d369;
+  font-weight: 700;
+}
+
+/* Netflix "Recently Added" / "New Season" label */
+.pick-card .card-art-label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  background: #e50914;
+  border-radius: 2px 2px 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* Continue Watching progress bar */
+.pick-card .card-art-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.pick-card .card-art-progress > span {
   display: block;
-  width: 28px;
-  height: 3px;
-  margin-bottom: 8px;
-  border-radius: 2px;
-  background: var(--card-accent);
+  height: 100%;
+  background: #e50914;
+}
+
+/* Thumbs carry a progress bar, so lift the label above it */
+.pick-card .card-art--thumb .card-art-label {
+  bottom: 4px;
+}
+
+.pick-card .card-art--thumb.card-art--labelled .card-art-info {
+  bottom: 32px;
+}
+
+/* Phones: posters are 112px wide, so scale the type and key art down */
+@media (max-width: 768px) {
+  .pick-card .card-art--poster .card-art-title {
+    font-size: 1.3rem;
+  }
+  .pick-card .card-art--poster .card-art-title--long {
+    font-size: 0.95rem;
+  }
+  .pick-card .card-art--poster .card-art-title--xlong {
+    font-size: 0.82rem;
+  }
+  .pick-card .card-art--poster .card-art-key {
+    font-size: 7rem;
+  }
+  .pick-card .card-art--poster .card-art-meta {
+    font-size: 0.62rem;
+  }
+  .pick-card .card-art--thumb .card-art-title {
+    font-size: 1.2rem;
+  }
 }

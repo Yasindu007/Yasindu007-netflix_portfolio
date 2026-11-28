@@ -109,16 +109,29 @@ const TopPicksRow: React.FC<TopPicksRowProps> = ({ profile }) => {
 
   return (
     <div className="top-picks-row">
-      <h2 className="row-title">Today's Top Picks for {profile}</h2>
-      <div className="card-row">
+      <h2 className="row-title">
+        Top {topPicks.length} for {profile} Today
+      </h2>
+      <div className="card-row top10-row">
         {topPicks.map((pick, index) => (
           <div
             key={pick.title}
-            className="pick-card"
-            onClick={() => navigate(pick.route)}
-            style={{ animationDelay: `${index * 0.2}s` }}
+            className="top10-item"
+            style={{ animationDelay: `${index * 0.12}s` }}
           >
-            <CardArt title={pick.title} />
+            <span className="top10-rank" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div
+              className="pick-card top10-poster"
+              role="link"
+              tabIndex={0}
+              aria-label={pick.title}
+              onClick={() => navigate(pick.route)}
+              onKeyDown={(e) => e.key === 'Enter' && navigate(pick.route)}
+            >
+              <CardArt title={pick.title} variant="poster" />
+            </div>
           </div>
         ))}
       </div>

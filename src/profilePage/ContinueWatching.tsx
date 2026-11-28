@@ -3,6 +3,14 @@ import { Link } from 'react-router-dom';
 import './ContinueWatching.css';
 import CardArt from './CardArt';
 
+// How far through each "show" the visitor is, Netflix-style.
+const PROGRESS: Record<string, number> = {
+  Music: 72,
+  Blogs: 35,
+  Certifications: 58,
+  'Contact Me': 18,
+};
+
 type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventure';
 
 interface ContinueWatchingProps {
@@ -77,7 +85,11 @@ const ContinueWatching: React.FC<ContinueWatchingProps> = ({ profile }) => {
       <div className="card-row">
         {continueWatching.map((pick) => (
           <Link to={pick.link} key={pick.title} className="pick-card">
-            <CardArt title={pick.title} />
+            <CardArt
+              title={pick.title}
+              variant="thumb"
+              progress={PROGRESS[pick.title] ?? 50}
+            />
           </Link>
         ))}
       </div>

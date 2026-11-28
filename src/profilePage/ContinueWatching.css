@@ -72,3 +72,18 @@
   font-weight: bold;
   text-align: center;
 }
+
+/* Landscape 16:9 thumbnails with a progress bar, like Netflix's row */
+.continue-watching-row .pick-card {
+  width: 260px;
+  min-width: 260px;
+  height: 146px;
+}
+
+@media (max-width: 768px) {
+  .continue-watching-row .pick-card {
+    width: 200px;
+    min-width: 200px;
+    height: 112px;
+  }
+}
