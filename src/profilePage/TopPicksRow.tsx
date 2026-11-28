@@ -9,7 +9,6 @@ import {
   FaProjectDiagram,
   FaEnvelope,
   FaMusic,
-  FaBook,
 } from 'react-icons/fa';
 type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventure';
 
@@ -138,12 +137,6 @@ const topPicksConfig = {
       imgSrc: 'https://picsum.photos/seed/innovation/250/200',
       route: '/projects',
       icon: <FaProjectDiagram />,
-    },
-    {
-      title: 'Reading',
-      imgSrc: 'https://picsum.photos/seed/books/250/200',
-      route: '/reading',
-      icon: <FaBook />,
     },
     {
       title: 'Contact Me',

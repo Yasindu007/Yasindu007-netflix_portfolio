@@ -11,7 +11,6 @@ import Projects from './pages/Projects';
 import ContactMe from './pages/ContactMe';
 import Layout from './Layout';
 import Music from './pages/Music';
-import Reading from './pages/Reading';
 import Blogs from './pages/Blogs';
 import Certifications from './pages/Certifications';
 
@@ -74,14 +73,6 @@ const App: React.FC = () => {
         element={
           <Layout>
             <Music />
-          </Layout>
-        }
-      />
-      <Route
-        path="/reading"
-        element={
-          <Layout>
-            <Reading />
           </Layout>
         }
       />

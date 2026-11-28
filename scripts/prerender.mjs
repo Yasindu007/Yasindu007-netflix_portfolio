@@ -343,15 +343,8 @@ function pages(s) {
     page(
       '/music',
       `Music | ${PERSON.name}`,
-      `Music that ${who} enjoys.`,
+      `Songs ${who} has on repeat, including Tennessee Whiskey by Chris Stapleton.`,
       `<h1>Music – ${esc(PERSON.name)}</h1>`,
-      { priority: '0.3' },
-    ),
-    page(
-      '/reading',
-      `Reading | ${PERSON.name}`,
-      `Books that ${who} is reading and recommends.`,
-      `<h1>Reading – ${esc(PERSON.name)}</h1>`,
       { priority: '0.3' },
     ),
   ];

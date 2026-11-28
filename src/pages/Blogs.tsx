@@ -11,22 +11,6 @@ const blogs = [
     description:
       'A reflection on how a seemingly small task turned into a four-month journey, and what it taught me.',
   },
-  {
-    title: 'Make Your Rails Console Look Better',
-    platform: 'Medium',
-    icon: <FaMedium />,
-    link: '',
-    description:
-      'Learn tips to customize your Rails console for a better experience.',
-  },
-  {
-    title: 'Docker Fundas - My Version',
-    platform: 'Medium',
-    icon: <FaMedium />,
-    link: '',
-    description:
-      'An introductory guide to Docker fundamentals from my perspective.',
-  },
 ];
 
 const Blogs: React.FC = () => {

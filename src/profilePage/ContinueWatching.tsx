@@ -16,11 +16,6 @@ const continueWatchingConfig = {
       link: '/music',
     },
     {
-      title: 'Reading',
-      imgSrc: 'https://picsum.photos/id/1026/300/200',
-      link: '/reading',
-    },
-    {
       title: 'Blogs',
       imgSrc: 'https://picsum.photos/id/1027/300/200',
       link: '/blogs',
@@ -36,11 +31,6 @@ const continueWatchingConfig = {
       title: 'Music',
       imgSrc: 'https://picsum.photos/id/1025/300/200',
       link: '/music',
-    },
-    {
-      title: 'Reading',
-      imgSrc: 'https://picsum.photos/id/1026/300/200',
-      link: '/reading',
     },
     {
       title: 'Blogs',
@@ -60,11 +50,6 @@ const continueWatchingConfig = {
   ],
   stalker: [
     {
-      title: 'Reading',
-      imgSrc: 'https://picsum.photos/id/1026/300/200',
-      link: '/reading',
-    },
-    {
       title: 'Blogs',
       imgSrc: 'https://picsum.photos/id/1027/300/200',
       link: '/blogs',
@@ -80,11 +65,6 @@ const continueWatchingConfig = {
       title: 'Music',
       imgSrc: 'https://picsum.photos/id/1025/300/200',
       link: '/music',
-    },
-    {
-      title: 'Reading',
-      imgSrc: 'https://picsum.photos/id/1026/300/200',
-      link: '/reading',
     },
     {
       title: 'Certifications',
