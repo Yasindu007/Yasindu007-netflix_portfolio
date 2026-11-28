@@ -1,4 +1,6 @@
-.card-art {
+/* Selectors are scoped under .pick-card so the generic .pick-image rules in
+   ContinueWatching.css / TopPicksRow.css (display: block, etc.) can't override them. */
+.pick-card .card-art {
   position: relative;
   display: flex;
   align-items: center;
@@ -7,39 +9,79 @@
   height: 100%;
   min-height: 150px;
   overflow: hidden;
+  background-color: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: inherit;
+  box-sizing: border-box;
 }
 
-/* Subtle vignette so the colours feel like a poster rather than a flat fill */
-.card-art::after {
+/* Soft coloured glow behind the icon (colour set per section in CardArt.tsx) */
+.pick-card .card-art::before {
   content: '';
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    circle at 30% 20%,
-    rgba(255, 255, 255, 0.18),
-    transparent 60%
+    circle at 50% 42%,
+    var(--card-accent-glow) 0%,
+    transparent 62%
   );
-  pointer-events: none;
+  transition: opacity 0.3s ease;
+  opacity: 0.85;
 }
 
-.card-art-icon {
-  font-size: 3.5rem;
-  color: rgba(255, 255, 255, 0.92);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+/* Darken towards the bottom so the title reads cleanly */
+.pick-card .card-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0) 45%
+  );
+}
+
+.pick-card:hover .card-art::before {
+  opacity: 1;
+}
+
+.pick-card .card-art-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  font-size: 3rem;
+  margin-bottom: 18px;
+  color: var(--card-accent);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
   transition: transform 0.3s ease;
 }
 
 .pick-card:hover .card-art-icon {
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
-.card-art-title {
+.pick-card .card-art-title {
   position: absolute;
-  left: 12px;
-  bottom: 10px;
+  z-index: 1;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Thin accent line above the title, Netflix-style */
+.pick-card .card-art-title::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+  background: var(--card-accent);
 }
