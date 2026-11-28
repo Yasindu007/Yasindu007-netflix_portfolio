@@ -8,5 +8,5 @@ test('renders the intro logo on the home route', () => {
       <App />
     </MemoryRouter>,
   );
-  expect(screen.getByAltText('Custom Logo')).toBeInTheDocument();
+  expect(screen.getByAltText('Yasindu De Silva')).toBeInTheDocument();
 });
